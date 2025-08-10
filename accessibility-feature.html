@@ -79,8 +79,9 @@
                         // Select an element with a specific ID
             const button = document.querySelector('#theme-switcher');
 
-            // Select elements with a class
-            const items = document.querySelectorAll('.list-item');
+          // Call the function when a button is clicked
+          button.addEventListener('click', toggleTheme);
+
 
           // Add a click event listener to a button
           button.addEventListener('click', () => {
@@ -92,8 +93,6 @@
               document.body.classList.toggle('dark-mode');
           }
 
-          // Call the function when a button is clicked
-          button.addEventListener('click', toggleTheme);
 
         // Save a value to localStorage
         localStorage.setItem('theme', 'dark');
