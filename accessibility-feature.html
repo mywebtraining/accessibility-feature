@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Accessibility Feature - Theme Toggle</title>
+    <!-- COURSE PROVIDED CODE DO NOT DELETE!-->
     <style>
       body {
         margin: 0;
@@ -50,17 +51,12 @@
         line-height: 1.5;
       }
     </style>
+    <link rel="stylesheet" src="style.css" />
   </head>
 
   <body>
     <div id="theme-toggle-container">
       <span class="icon" aria-label="Accessibility Icon"></span>
-    </div>
-
-    <div class="login-container">
-      <h1 id="userName">Guest</h1>
-      <input type="text" id="nameInput" placeholder="Enter your name" />
-      <button id="loginBtn">Login</button>
     </div>
 
     <main class="content">
@@ -71,64 +67,76 @@
         to switch between themes. Your preference will be saved for future
         visits.
       </p>
+
+      <div class="login-container">
+        <h1 id="userName">Guest</h1>
+        <input type="text" id="nameInput" placeholder="Enter your name" />
+        <button id="loginBtn">Login</button>
+      </div>
+
+      <div class="login-container">
+          <h1 id="userName">Guest</h1>
+          <input type="text" id="nameInput" placeholder="Enter your name">
+        <button id="loginBtn">Login</button>
+      </div>
     </main>
 
     <script>
       // TODO: Add JavaScript here to handle theme toggling.
-
-      // Select an element with a specific ID
-      const button = document.querySelector("#theme-switcher");
-
-      // Call the function when a button is clicked
-      button.addEventListener("click", toggleTheme);
-
-
-      // Define a function to toggle themes
-      function toggleTheme() {
-        document.body.classList.toggle("dark-mode");
-      }
-
-      // Save a value to localStorage
-      localStorage.setItem("theme", "dark");
-
-      // Retrieve the value
-      const theme = localStorage.getItem("theme");
-      console.log(`The selected theme is: ${theme}`);
-
       // Hint: Use document.getElementById() to select the button.
-      // Check the article for step-by-step guidance!
+      // provided login code
 
-      // Select DOM elements
-      const userNameDisplay = document.getElementById("userName");
-      const nameInput = document.getElementById("nameInput");
-      const loginBtn = document.getElementById("loginBtn");
+// Select an element with a specific ID
+const button = document.querySelector('#theme-toggle-container');
 
-      // Check for saved userName or default to 'Guest'
-      let userName = localStorage.getItem("userName") || "Guest";
+// Add a click event listener to a button
+button.addEventListener('click', () => {
+    console.log('Button clicked!');
+});
 
-      // Update the displayed name initially
-      userNameDisplay.textContent = userName;
+// Define a function to toggle themes
+function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+}
 
-      // Add click event listener to toggle userName
-      loginBtn.addEventListener("click", () => {
-        if (userName === "Guest") {
-          // Login process
-          const inputName = nameInput.value.trim();
-          if (inputName) {
+// Call the function when a button is clicked
+button.addEventListener('click', toggleTheme);
+
+// Save a value to localStorage
+localStorage.setItem('theme', 'dark');
+
+// Retrieve the value
+const theme = localStorage.getItem('theme');
+console.log(`The selected theme is: ${theme}`);
+
+// Select DOM elements
+const userNameDisplay = document.getElementById('userName');
+const nameInput = document.getElementById('nameInput');
+const loginBtn = document.getElementById('loginBtn');
+
+// Check for saved userName or default to 'Guest'
+let userName = localStorage.getItem('userName') || 'Guest';
+
+// Update the displayed name initially
+userNameDisplay.textContent = userName;
+
+// Add click event listener to toggle userName
+loginBtn.addEventListener('click', () => {
+    if (userName === 'Guest') {
+        // Login process
+        const inputName = nameInput.value.trim();
+        if (inputName) {
             userName = inputName;
-            localStorage.setItem("userName", userName);
-            loginBtn.textContent = "Logout";
-          }
-        } else {
-          // Logout process
-          userName = "Guest";
-          localStorage.removeItem("userName");
-          loginBtn.textContent = "Login";
+            localStorage.setItem('userName', userName);
+            loginBtn.textContent = 'Logout';
         }
-        // Update displayed name
-        userNameDisplay.textContent = userName;
-        nameInput.value = ""; // Clear the input field
-      });
-    </script>
-  </body>
-</html>
+    } else {
+        // Logout process
+        userName = 'Guest';
+        localStorage.removeItem('userName');
+        loginBtn.textContent = 'Login';
+    }
+    // Update displayed name
+    userNameDisplay.textContent = userName;
+    nameInput.value = ''; // Clear the input field
+});
