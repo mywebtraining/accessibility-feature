@@ -1,162 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessibility Feature - Theme Toggle</title>
+    <!-- COURSE PROVIDED CODE DO NOT DELETE!-->
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #ffffff;
+        color: #000000;
+        transition: background-color 0.3s, color 0.3s;
+      }
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Accessibility Feature - Theme Toggle</title>
-        <!-- COURSE PROVIDED CODE DO NOT DELETE!-->
-        <style>
-            
-            body {
-                margin: 0;
-                font-family: Arial, sans-serif;
-                background-color: #ffffff;
-                color: #000000;
-                transition: background-color 0.3s, color 0.3s;
-            }
+      body.dark {
+        background-color: #000000;
+        color: #ffffff;
+      }
 
-            body.dark {
-                background-color: #000000;
-                color: #ffffff;
-            }
+      #theme-toggle-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        cursor: pointer;
+      }
 
-            #theme-toggle-container {
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                cursor: pointer;
-            }
+      .icon {
+        width: 36px;
+        height: 36px;
+        display: inline-block;
+        background-image: url("accessible-icon.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
 
-            .icon {
-                width: 36px;
-                height: 36px;
-                display: inline-block;
-                background-image: url('accessible-icon.png');
-                background-size: contain;
-                background-repeat: no-repeat;
-                background-position: center;
-            }
+      .content {
+        padding: 20px;
+        text-align: center;
+      }
 
-            .content {
-                padding: 20px;
-                text-align: center;
-            }
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
 
-            h1 {
-                font-size: 2.5rem;
-                margin-bottom: 1rem;
-            }
+      p {
+        font-size: 1.25rem;
+        line-height: 1.5;
+      }
+    </style>
+    <link rel="stylesheet" src="style.css" />
+  </head>
 
-            p {
-                font-size: 1.25rem;
-                line-height: 1.5;
-            }
-        </style>
-        <link rel="stylesheet" src="style.css">
+  <body>
+    <div id="theme-toggle-container">
+      <span class="icon" aria-label="Accessibility Icon"></span>
+    </div>
 
-    </head>
+    <main class="content">
+      <h1>Welcome to the Accessibility Feature Demo</h1>
+      <p>
+        This page demonstrates a simple light/dark theme toggle feature
+        implemented using JavaScript. Click the icon in the upper-right corner
+        to switch between themes. Your preference will be saved for future
+        visits.
+      </p>
 
-    <body>
+      <div class="login-container">
+        <h1 id="userName">Guest</h1>
+        <input type="text" id="nameInput" placeholder="Enter your name" />
+        <button id="loginBtn">Login</button>
+      </div>
+    </main>
 
-        <div id="theme-toggle-container">
-            <span class="icon" aria-label="Accessibility Icon"></span>
-        </div>
+    <script>
+      // TODO: Add JavaScript here to handle theme toggling.
+      // Hint: Use document.getElementById() to select the button.
+      // provided login code
 
-        <main class="content">
-            <h1>Welcome to the Accessibility Feature Demo</h1>
-            <p>
-                This page demonstrates a simple light/dark theme toggle feature implemented using JavaScript.
-                Click the icon in the upper-right corner to switch between themes. Your preference will be saved for future visits.
-            </p>
+      // Global variables
+      const userNameDisplay = document.getElementById("userName");
+      const nameInput = document.getElementById("nameInput");
+      const loginBtn = document.getElementById("loginBtn");
+      
+      const themeToggleButton = document.querySelector(
+        "#theme-toggle-container"
+      );
 
-            <div class="login-container">
-                <h1 id="userName">Guest</h1>
-                <input type="text" id="nameInput" placeholder="Enter your name">
-                <button id="loginBtn">Login</button>
-            </div>
+      let userName = "Guest";
+      let currentTheme = "light"; // Default theme
 
-        </main>
+      // Theme functions
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.body.classList.add("dark");
+        } else {
+          document.body.classList.remove("dark");
+        }
+        currentTheme = theme;
+      }
 
-        <script>
-            // TODO: Add JavaScript here to handle theme toggling.
-            // Hint: Use document.getElementById() to select the button.
-            // provided login code 
+      function toggleTheme() {
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+        applyTheme(newTheme);
+        console.log(`Theme switched to: ${newTheme}`);
+      }
 
-                    // Global variables
-            const userNameDisplay = document.getElementById('userName');
-            const nameInput = document.getElementById('nameInput');
-            const loginBtn = document.getElementById('loginBtn');
-            const themeToggleButton = document.querySelector('#theme-toggle-container');
+      // Login/Logout functions
+      function handleLogin() {
+        const inputName = nameInput.value.trim();
+        if (inputName) {
+          userName = inputName;
 
-            let userName = 'Guest';
-            let currentTheme = 'light'; // Default theme
+          // Load user's saved theme preference (default to light)
+          const savedTheme =
+            localStorage.getItem(`theme_${userName}`) || "light";
+          applyTheme(savedTheme);
 
-            // Theme functions
-            function applyTheme(theme) {
-                if (theme === 'dark') {
-                    document.body.classList.add('dark');
-                } else {
-                    document.body.classList.remove('dark');
-                }
-                currentTheme = theme;
-            }
+          // Update UI
+          userNameDisplay.textContent = userName;
+          loginBtn.textContent = "Logout";
+          nameInput.value = "";
 
-            function toggleTheme() {
-                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-                applyTheme(newTheme);
-                console.log(`Theme switched to: ${newTheme}`);
-            }
+          console.log(`${userName} logged in with ${savedTheme} theme`);
+        }
+      }
 
-            // Login/Logout functions
-            function handleLogin() {
-                const inputName = nameInput.value.trim();
-                if (inputName) {
-                    userName = inputName;
-                    
-                    // Load user's saved theme preference (default to light)
-                    const savedTheme = localStorage.getItem(`theme_${userName}`) || 'light';
-                    applyTheme(savedTheme);
-                    
-                    // Update UI
-                    userNameDisplay.textContent = userName;
-                    loginBtn.textContent = 'Logout';
-                    nameInput.value = '';
-                    
-                    console.log(`${userName} logged in with ${savedTheme} theme`);
-                }
-            }
+      function handleLogout() {
+        // Save current theme preference for this user
+        localStorage.setItem(`theme_${userName}`, currentTheme);
+        console.log(`Saved ${currentTheme} theme for ${userName}`);
 
-            function handleLogout() {
-                // Save current theme preference for this user
-                localStorage.setItem(`theme_${userName}`, currentTheme);
-                console.log(`Saved ${currentTheme} theme for ${userName}`);
-                
-                // Reset to guest mode
-                userName = 'Guest';
-                userNameDisplay.textContent = 'Guest';
-                loginBtn.textContent = 'Login';
-                
-                // Reset to default light theme
-                applyTheme('light');
-            }
+        // Reset to guest mode
+        userName = "Guest";
+        userNameDisplay.textContent = "Guest";
+        loginBtn.textContent = "Login";
 
-            // Event listeners
-            themeToggleButton.addEventListener('click', toggleTheme);
+        // Reset to default light theme
+        applyTheme("light");
+      }
 
-            loginBtn.addEventListener('click', () => {
-                if (userName === 'Guest') {
-                    handleLogin();
-                } else {
-                    handleLogout();
-                }
-            });
+      // Event listeners
+      themeToggleButton.addEventListener("click", toggleTheme);
 
-            // Initialize page
-            userNameDisplay.textContent = userName;
-            applyTheme('light'); // Start with light theme
+      loginBtn.addEventListener("click", () => {
+        if (userName === "Guest") {
+          handleLogin();
+        } else {
+          handleLogout();
+        }
+      });
 
-        </script>
-        </body>
-
+      // Initialize page
+      userNameDisplay.textContent = userName;
+      applyTheme("light"); // Start with light theme
+    </script>
+  </body>
 </html>
