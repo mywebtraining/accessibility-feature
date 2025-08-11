@@ -80,7 +80,15 @@
       // Define function first
       function toggleTheme() {
         document.body.classList.toggle("dark");
+
+        // Save the current theme to localStorage
+        const currentTheme = document.body.classList.contains("dark")
+          ? "dark"
+          : "light";
+        localStorage.setItem("theme", currentTheme);
+
         console.log("Theme toggled!");
+        console.log(`Theme saved as: ${currentTheme}`);
       }
 
       // Select button and add event listener
@@ -89,6 +97,62 @@
       button.addEventListener("click", () => {
         console.log("Button clicked!");
         toggleTheme();
+
+        // Get the current theme after toggle
+        const currentTheme = document.body.classList.contains("dark")
+          ? "dark"
+          : "light";
+        console.log(`The selected theme is: ${currentTheme}`);
+      });
+
+      // Select DOM elements
+      const userNameDisplay = document.getElementById("userName");
+      const nameInput = document.getElementById("nameInput");
+      const loginBtn = document.getElementById("loginBtn");
+
+      // Check for saved userName or default to 'Guest'
+      let userName = localStorage.getItem("userName") || "Guest";
+
+      // Update the displayed name initially
+      userNameDisplay.textContent = userName;
+
+      // Add click event listener to toggle userName
+      loginBtn.addEventListener("click", () => {
+        if (userName === "Guest") {
+          // Login process
+          const inputName = nameInput.value.trim();
+          if (inputName) {
+            userName = inputName;
+            localStorage.setItem("userName", userName);
+            loginBtn.textContent = "Logout";
+
+            // Load and apply the saved theme for this user
+            const savedTheme = localStorage.getItem("theme");
+            if (savedTheme === "dark") {
+              document.body.classList.add("dark");
+            } else {
+              document.body.classList.remove("dark");
+            }
+            console.log(`Loaded theme: ${savedTheme || "light"}`);
+          }
+        } else {
+          // Logout process - save current theme before logout
+          const currentTheme = document.body.classList.contains("dark")
+            ? "dark"
+            : "light";
+          localStorage.setItem("theme", currentTheme);
+          console.log(`Theme saved on logout: ${currentTheme}`);
+
+          userName = "Guest";
+          localStorage.removeItem("userName");
+
+          // Reset to light theme for guest
+          document.body.classList.remove("dark");
+          loginBtn.textContent = "Login";
+        }
+        // Update displayed name
+        userNameDisplay.textContent = userName;
+        nameInput.value = ""; // Clear the input field
       });
     </script>
   </body>
