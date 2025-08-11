@@ -59,7 +59,7 @@
 
   <body>
     <div id="theme-toggle-container">
-      <span class="icon" aria-label="Accessibility Icon"></span>
+      <button class="icon" aria-label="Accessibility Icon"></button>
     </div>
 
     <main class="content">
@@ -79,14 +79,22 @@
 
       //get theme from local storage
       const theme = localStorage.getItem("theme");
+      //check the theme and apply if dark
+      if (theme === "dark") {
+        document.body.classList.add("dark");
+      }
       //select the button
       const button = document.getElementById("theme-toggle-container");
       //event listener
       button.addEventListener("click", toggleTheme);
-      // function to change theme, save new theme to storage
+      // function to change theme save it to local storage if dark is chosen
       function toggleTheme() {
         document.body.classList.toggle("dark");
-        localStorage.setItem("theme", "dark");
+        if (document.body.classList.contains("dark")) {
+          localStorage.setItem("theme", "dark");
+        } else {
+          localStorage.removeItem("theme");
+        }
       }
     </script>
   </body>
