@@ -118,13 +118,19 @@
 
       // Add click event listener to toggle userName
       loginBtn.addEventListener("click", () => {
+        console.log(`Current userName: ${userName}`);
+        console.log(`Button text before: ${loginBtn.textContent}`);
+
         if (userName === "Guest") {
           // Login process
           const inputName = nameInput.value.trim();
+          console.log(`Input name: "${inputName}"`);
+
           if (inputName) {
             userName = inputName;
             localStorage.setItem("userName", userName);
             loginBtn.textContent = "Logout";
+            console.log("Button changed to Logout");
 
             // Load and apply the saved theme for this user
             const savedTheme = localStorage.getItem("theme");
@@ -134,6 +140,8 @@
               document.body.classList.remove("dark");
             }
             console.log(`Loaded theme: ${savedTheme || "light"}`);
+          } else {
+            console.log("No name entered - login failed");
           }
         } else {
           // Logout process - save current theme before logout
@@ -149,7 +157,10 @@
           // Reset to light theme for guest
           document.body.classList.remove("dark");
           loginBtn.textContent = "Login";
+          console.log("Button changed to Login");
         }
+
+        console.log(`Button text after: ${loginBtn.textContent}`);
         // Update displayed name
         userNameDisplay.textContent = userName;
         nameInput.value = ""; // Clear the input field
