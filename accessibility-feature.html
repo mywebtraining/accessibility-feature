@@ -68,10 +68,22 @@
         </main>
 
         <script>
-            // TODO: Add JavaScript here to handle theme toggling.
-            // Hint: Use document.getElementById() to select the button.
-            // Check the article for step-by-step guidance!
-        </script>
+  
+  const KEY = "theme";
+  const body = document.body;
+  const toggle = document.getElementById("theme-toggle-container");
+
+  
+  const saved = localStorage.getItem(KEY);
+  if (saved === "dark") body.classList.add("dark");
+
+  
+  toggle.addEventListener("click", () => {
+    body.classList.toggle("dark");
+    localStorage.setItem(KEY, body.classList.contains("dark") ? "dark" : "light");
+  });
+</script>
+
     </body>
 
 </html>
