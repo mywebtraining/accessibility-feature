@@ -4,6 +4,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Duy Nguyen">
+        <meta name="description" content="This page includes content assisted by AI tools.">
         <title>Accessibility Feature - Theme Toggle</title>
         <style>
             body {
@@ -56,7 +58,11 @@
     <body>
 
         <div id="theme-toggle-container">
-            <span class="icon" aria-label="Accessibility Icon"></span>
+            <button id="theme-toggle" type="button"
+                aria-pressed="false"
+                aria-label="Toggle dark mode">
+                <span class="icon" aria-hidden="true"></span>
+            </button>
         </div>
 
         <main class="content">
@@ -68,9 +74,30 @@
         </main>
 
         <script>
-            // TODO: Add JavaScript here to handle theme toggling.
-            // Hint: Use document.getElementById() to select the button.
-            // Check the article for step-by-step guidance!
+            const STORAGE_KEY = "theme";
+            const btn = document.getElementById("theme-toggle");
+
+            let theme = localStorage.getItem(STORAGE_KEY) || "light";
+            applyTheme(theme);
+
+            btn.addEventListener("click", toggleTheme);
+            btn.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggleTheme();
+                }
+            });
+
+            function toggleTheme(){
+                theme = document.body.classList.contains("dark") ? "light" : "dark";
+                applyTheme(theme);
+                localStorage.setItem(STORAGE_KEY, theme);
+            }
+
+            function applyTheme(t){
+                document.body.classList.toggle("dark", t === "dark");
+                btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+            }
         </script>
     </body>
 
